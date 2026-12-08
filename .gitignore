@@ -1,0 +1,17 @@
+# 本地数据与密钥（绝不入库）
+pis-data/
+secrets.json
+*.local.json
+*.db
+*.db-*
+exports/
+reports/
+backups/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+build/
+dist/
+*.egg-info/

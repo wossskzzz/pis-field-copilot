@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pis-field-copilot"
+version = "0.4.0"
+description = "PIS implementation field copilot: deterministic local tools for a personal agent"
+requires-python = ">=3.11"
+dependencies = ["openpyxl>=3.1"]
+
+[project.scripts]
+pis-agent = "pis_agent.cli:main"
+
+[tool.setuptools]
+packages = ["pis_agent"]
+include-package-data = false
