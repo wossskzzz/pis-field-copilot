@@ -18,8 +18,8 @@
 ## 安装
 
 ```bash
-python3 -m venv.venv
-.venv/bin/pip install.
+python3 -m venv .venv
+.venv/bin/pip install .
 ```
 
 ## 使用
