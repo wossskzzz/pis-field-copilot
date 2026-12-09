@@ -204,8 +204,11 @@ def parse_due(text: str, base: date | None = None):
         target = _WEEKDAY[m[2]]
         delta = (target - base.weekday()) % 7
         if m[1].startswith("下"):
-            delta += 7 if delta == 0 or target <= base.weekday() else 0
-            if delta < 7:
+            # 下周X：目标日在本周已过（target < base）时 delta 已指向下周；
+            # 目标日在本周未到（target > base）时再加 7 天；同一天顺延 7 天。
+            if delta == 0:
+                delta = 7
+            elif target > base.weekday():
                 delta += 7
         elif delta == 0:
             delta = 0

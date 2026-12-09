@@ -152,6 +152,15 @@ class PisAgentTest(unittest.TestCase):
         self.assertIsNone(parse_due("月底前交付", date(2026, 12, 1))[0])
         self.assertEqual(parse_due("月底前交付", date(2026, 12, 1))[1], "月底前")
 
+    def test_parse_due_next_week(self):
+        # 2026-12-08 为周二：下周一应为 12-14，旧逻辑误算成 12-21
+        self.assertEqual(parse_due("下周一", date(2026, 12, 8))[0], "2026-12-14")
+        self.assertEqual(parse_due("下周二", date(2026, 12, 8))[0], "2026-12-15")
+        self.assertEqual(parse_due("下周五", date(2026, 12, 8))[0], "2026-12-18")
+        self.assertEqual(parse_due("下周日", date(2026, 12, 8))[0], "2026-12-20")
+        # 周一基准说下周一，顺延 7 天
+        self.assertEqual(parse_due("下周一", date(2026, 12, 14))[0], "2026-12-21")
+
 
 if __name__ == "__main__":
     unittest.main()
